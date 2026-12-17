@@ -479,6 +479,88 @@
     </div>
   </section>
 
+  <!-- Size Specifications / Oversized Fit Chart -->
+  <section id="size-chart" class="py-5 bg-cream border-top">
+    <div class="container py-lg-4">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-4">
+          <span class="text-uppercase text-muted small tracking-wide d-block mb-2">
+            Size Specifications
+          </span>
+          <h2 class="h3 font-display fw-semibold mb-3">Oversized Fit Chart</h2>
+          <p class="small text-muted mb-4">
+            Pilih ukuran reguler Anda untuk potongan <em>oversized</em> khas APOLLO, atau turun satu ukuran untuk siluet lebih pas di bahu. Toleransi jahitan &plusmn;1&ndash;1,5 cm.
+          </p>
+
+          <div class="d-flex align-items-center gap-4 flex-wrap">
+            <div class="btn-group" role="group" aria-label="Pilih satuan ukuran">
+              <button type="button" class="btn btn-dark btn-sm rounded-0 px-3 unit-btn active" data-unit="cm">
+                CM
+              </button>
+              <button type="button" class="btn btn-outline-dark btn-sm rounded-0 px-3 unit-btn" data-unit="in">
+                IN
+              </button>
+            </div>
+            <button
+              type="button"
+              class="btn btn-link p-0 text-dark text-uppercase small fw-semibold tracking-wide size-guide-link"
+              data-bs-toggle="modal"
+              data-bs-target="#sizeGuideModal"
+            >
+              Full Size Guide
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="table-responsive">
+            <table class="table size-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Size</th>
+                  <th scope="col">Lebar Dada (<span class="unit-label">CM</span>)</th>
+                  <th scope="col">Panjang Baju (<span class="unit-label">CM</span>)</th>
+                  <th scope="col">Panjang Lengan (<span class="unit-label">CM</span>)</th>
+                  <th scope="col">Lebar Bahu (<span class="unit-label">CM</span>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-medium">S</td>
+                  <td class="size-val" data-cm="56">56</td>
+                  <td class="size-val" data-cm="71">71</td>
+                  <td class="size-val" data-cm="22">22</td>
+                  <td class="size-val" data-cm="52">52</td>
+                </tr>
+                <tr>
+                  <td class="fw-medium">M</td>
+                  <td class="size-val" data-cm="59">59</td>
+                  <td class="size-val" data-cm="74">74</td>
+                  <td class="size-val" data-cm="23.5">23.5</td>
+                  <td class="size-val" data-cm="55">55</td>
+                </tr>
+                <tr>
+                  <td class="fw-medium">L</td>
+                  <td class="size-val" data-cm="62">62</td>
+                  <td class="size-val" data-cm="77">77</td>
+                  <td class="size-val" data-cm="25">25</td>
+                  <td class="size-val" data-cm="58">58</td>
+                </tr>
+                <tr>
+                  <td class="fw-medium">XL</td>
+                  <td class="size-val" data-cm="65">65</td>
+                  <td class="size-val" data-cm="80">80</td>
+                  <td class="size-val" data-cm="26.5">26.5</td>
+                  <td class="size-val" data-cm="61">61</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Tentang Brand -->
   <section id="tentang" class="py-5 bg-dark text-light">
     <div class="container py-lg-4">
@@ -530,6 +612,37 @@
         <button id="checkout-btn" type="button" class="btn btn-dark w-100 py-2" disabled>
           Checkout Sekarang
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Full Size Guide -->
+  <div class="modal fade" id="sizeGuideModal" tabindex="-1" aria-labelledby="sizeGuideModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title font-display fw-semibold" id="sizeGuideModalLabel">Panduan Pengukuran &amp; Fit</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 mb-3">
+            <div class="col-4">
+              <img src="images/atelier/fit-front.jpg" class="img-fluid rounded border" alt="Tampak depan oversized fit" />
+            </div>
+            <div class="col-4">
+              <img src="images/atelier/fit-side.jpg" class="img-fluid rounded border" alt="Tampak samping oversized fit" />
+            </div>
+            <div class="col-4">
+              <img src="images/atelier/fit-back.jpg" class="img-fluid rounded border" alt="Tampak belakang oversized fit" />
+            </div>
+          </div>
+          <ul class="small text-muted mb-0">
+            <li><strong>Lebar Dada:</strong> Diukur lurus dari ketiak kiri ke ketiak kanan.</li>
+            <li><strong>Panjang Baju:</strong> Diukur dari titik tertinggi bahu dekat kerah hingga ujung bawah baju.</li>
+            <li><strong>Panjang Lengan:</strong> Diukur dari jahitan bahu turun hingga ujung lengan.</li>
+            <li><strong>Lebar Bahu:</strong> Diukur mendatar dari jahitan bahu kiri ke jahitan bahu kanan.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>

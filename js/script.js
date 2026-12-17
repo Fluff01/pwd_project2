@@ -132,3 +132,29 @@ checkoutBtn.addEventListener("click", () => {
   cart = [];
   renderCart();
 });
+
+// 4. Ubah Satuan Size Chart (CM / IN)
+const unitButtons = document.querySelectorAll(".unit-btn");
+const unitLabels = document.querySelectorAll(".unit-label");
+const sizeValues = document.querySelectorAll(".size-val");
+
+unitButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    unitButtons.forEach((b) => {
+      b.classList.remove("btn-dark", "active");
+      b.classList.add("btn-outline-dark");
+    });
+    btn.classList.remove("btn-outline-dark");
+    btn.classList.add("btn-dark", "active");
+
+    const unit = btn.dataset.unit;
+    unitLabels.forEach((label) => {
+      label.textContent = unit.toUpperCase();
+    });
+
+    sizeValues.forEach((cell) => {
+      const cm = Number(cell.dataset.cm);
+      cell.textContent = unit === "in" ? parseFloat((cm / 2.54).toFixed(1)) : cell.dataset.cm;
+    });
+  });
+});
