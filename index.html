@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APOLLO Clothing Co. — Modern Minimalist Apparel</title>
+
+  <!-- Google Fonts: Cinzel (Display Serif) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom Minimal Bootstrap Overrides -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top border-bottom border-secondary-subtle">
+    <div class="container py-1">
+      <a class="navbar-brand font-display fw-semibold tracking-wide" href="#beranda">
+        APOLLO <span class="text-gold">&#10038;</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button
+          class="btn btn-outline-light btn-sm position-relative px-3"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#cartOffcanvas"
+          aria-controls="cartOffcanvas"
+        >
+          <i class="bi bi-bag me-1"></i> Keranjang
+          <span id="cart-count" class="badge bg-gold text-dark ms-1">0</span>
+        </button>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#koleksi">Koleksi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lookbook">Lookbook</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kualitas">Kualitas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="beranda" class="hero-section bg-dark text-light py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="text-uppercase text-gold small fw-semibold tracking-wide d-block mb-2">
+            Season 01 &bull; Atelier Collection
+          </span>
+          <h1 class="display-4 font-display fw-semibold mb-3">
+            Elegansi Klasik dalam Gaya Harian.
+          </h1>
+          <p class="lead text-light-muted mb-4">
+            "The sun rises not only to light the world, but to remind us that there is still beauty in every tomorrow."
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#koleksi" class="btn btn-gold px-4 py-2 fw-semibold">
+              Belanja Koleksi
+            </a>
+            <a href="#lookbook" class="btn btn-outline-light px-4 py-2">
+              Lihat Lookbook
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-image-frame overflow-hidden border border-secondary">
+            <img
+              src="images/atelier/maison-sculpture.jpg"
+              alt="Patung klasik Apollo dengan aksen emas"
+              class="img-fluid w-100 hero-img"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Koleksi Produk -->
+  <section id="koleksi" class="py-5">
+    <div class="container py-lg-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+          <span class="text-uppercase text-gold small fw-semibold tracking-wide">Katalog Pilihan</span>
+          <h2 class="font-display fw-semibold mt-1 mb-0">Koleksi Terbaru</h2>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div class="btn-group flex-wrap" role="group" aria-label="Filter kategori produk">
+          <button type="button" class="btn btn-dark btn-sm filter-btn active" data-filter="all">Semua</button>
+          <button type="button" class="btn btn-outline-dark btn-sm filter-btn" data-filter="tshirt">T-Shirt</button>
+          <button type="button" class="btn btn-outline-dark btn-sm filter-btn" data-filter="hoodie">Hoodie</button>
+          <button type="button" class="btn btn-outline-dark btn-sm filter-btn" data-filter="trousers">Trousers</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="row g-4" id="product-grid">
+        <!-- 1. Tee White -->
+        <div class="col-sm-6 col-lg-3 product-item" data-category="tshirt">
+          <div class="card h-100 border-0 shadow-sm product-card">
+            <div class="product-img-wrap position-relative overflow-hidden bg-light">
+              <img
+                src="images/depan baju putih.jpg"
+                data-front="images/depan baju putih.jpg"
+                data-back="images/belakang baju putih.jpg"
+                class="card-img-top product-img"
+                alt="Apollo Oversized Tee Cream White"
+              />
+              <button type="button" class="btn btn-light btn-sm toggle-view-btn" title="Lihat sisi belakang">
+                <i class="bi bi-arrow-repeat"></i> Belakang
+              </button>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <small class="text-muted text-uppercase">T-Shirt</small>
+              <h3 class="h6 card-title fw-semibold mt-1">Apollo Oversized Tee — White</h3>
+              <p class="fw-bold text-dark mb-3">Rp 299.000</p>
+              <div class="mt-auto d-flex gap-2">
+                <select class="form-select form-select-sm size-select" aria-label="Pilih ukuran">
+                  <option value="M">M</option>
+                  <option value="L" selected>L</option>
+                  <option value="XL">XL</option>
+                </select>
+                <button
+                  type="button"
+                  class="btn btn-dark btn-sm flex-grow-1 add-to-cart-btn"
+                  data-name="Apollo Oversized Tee — White"
+                  data-price="299000"
+                  data-image="images/depan baju putih.jpg"
+                >
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Tee Black -->
+        <div class="col-sm-6 col-lg-3 product-item" data-category="tshirt">
+          <div class="card h-100 border-0 shadow-sm product-card">
+            <div class="product-img-wrap position-relative overflow-hidden bg-light">
+              <img
+                src="images/depan baju hitam.jpg"
+                data-front="images/depan baju hitam.jpg"
+                data-back="images/belakang baju hitam.jpg"
+                class="card-img-top product-img"
+                alt="Apollo Oversized Tee Black"
+              />
+              <button type="button" class="btn btn-light btn-sm toggle-view-btn" title="Lihat sisi belakang">
+                <i class="bi bi-arrow-repeat"></i> Belakang
+              </button>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <small class="text-muted text-uppercase">T-Shirt</small>
+              <h3 class="h6 card-title fw-semibold mt-1">Apollo Oversized Tee — Black</h3>
+              <p class="fw-bold text-dark mb-3">Rp 299.000</p>
+              <div class="mt-auto d-flex gap-2">
+                <select class="form-select form-select-sm size-select" aria-label="Pilih ukuran">
+                  <option value="M">M</option>
+                  <option value="L" selected>L</option>
+                  <option value="XL">XL</option>
+                </select>
+                <button
+                  type="button"
+                  class="btn btn-dark btn-sm flex-grow-1 add-to-cart-btn"
+                  data-name="Apollo Oversized Tee — Black"
+                  data-price="299000"
+                  data-image="images/depan baju hitam.jpg"
+                >
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Tee Charcoal -->
+        <div class="col-sm-6 col-lg-3 product-item" data-category="tshirt">
+          <div class="card h-100 border-0 shadow-sm product-card">
+            <div class="product-img-wrap position-relative overflow-hidden bg-light">
+              <img
+                src="images/atelier/charcoal-front.jpg"
+                data-front="images/atelier/charcoal-front.jpg"
+                data-back="images/atelier/charcoal-back.jpg"
+                class="card-img-top product-img"
+                alt="Apollo Oversized Tee Charcoal"
+              />
+              <button type="button" class="btn btn-light btn-sm toggle-view-btn" title="Lihat sisi belakang">
+                <i class="bi bi-arrow-repeat"></i> Belakang
+              </button>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <small class="text-muted text-uppercase">T-Shirt</small>
+              <h3 class="h6 card-title fw-semibold mt-1">Apollo Oversized Tee — Charcoal</h3>
+              <p class="fw-bold text-dark mb-3">Rp 299.000</p>
+              <div class="mt-auto d-flex gap-2">
+                <select class="form-select form-select-sm size-select" aria-label="Pilih ukuran">
+                  <option value="M">M</option>
+                  <option value="L" selected>L</option>
+                  <option value="XL">XL</option>
+                </select>
+                <button
+                  type="button"
+                  class="btn btn-dark btn-sm flex-grow-1 add-to-cart-btn"
+                  data-name="Apollo Oversized Tee — Charcoal"
+                  data-price="299000"
+                  data-image="images/atelier/charcoal-front.jpg"
+                >
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Boxy Cream -->
+        <div class="col-sm-6 col-lg-3 product-item" data-category="tshirt">
+          <div class="card h-100 border-0 shadow-sm product-card">
+            <div class="product-img-wrap position-relative overflow-hidden bg-light">
+              <img
+                src="images/atelier/apl04-boxy-cream.jpg"
+                class="card-img-top product-img"
+                alt="Apollo Boxy Star Tee Cream"
+              />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <small class="text-muted text-uppercase">T-Shirt</small>
+              <h3 class="h6 card-title fw-semibold mt-1">Apollo Boxy Star Tee — Cream</h3>
+              <p class="fw-bold text-dark mb-3">Rp 319.000</p>
+              <div class="mt-auto d-flex gap-2">
+                <select class="form-select form-select-sm size-select" aria-label="Pilih ukuran">
+                  <option value="M">M</option>
+                  <option value="L" selected>L</option>
+                  <option value="XL">XL</option>
+                </select>
+                <button
+                  type="button"
+                  class="btn btn-dark btn-sm flex-grow-1 add-to-cart-btn"
+                  data-name="Apollo Boxy Star Tee — Cream"
+                  data-price="319000"
+                  data-image="images/atelier/apl04-boxy-cream.jpg"
+                >
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Hoodie Black -->
+        <div class="col-sm-6 col-lg-3 product-item" data-category="hoodie">
+          <div class="card h-100 border-0 shadow-sm product-card">
+            <div class="product-img-wrap position-relative overflow-hidden bg-light">
+              <img
+                src="images/atelier/apl05-hoodie-black.jpg"
+                class="card-img-top product-img"
+                alt="Apollo Heavyweight Hoodie Black"
+              />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <small class="text-muted text-uppercase">Hoodie</small>
+              <h3 class="h6 card-title fw-semibold mt-1">Apollo Heavyweight Hoodie — Black</h3>
+              <p class="fw-bold text-dark mb-3">Rp 599.000</p>
+              <div class="mt-auto d-flex gap-2">
+                <select class="form-select form-select-sm size-select" aria-label="Pilih ukuran">
+                  <option value="M">M</option>
+                  <option value="L" selected>L</option>
+                  <option value="XL">XL</option>
+                </select>
+                <button
+                  type="button"
+                  class="btn btn-dark btn-sm flex-grow-1 add-to-cart-btn"
+                  data-name="Apollo Heavyweight Hoodie — Black"
+                  data-price="599000"
+                  data-image="images/atelier/apl05-hoodie-black.jpg"
+                >
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Hoodie Charcoal -->
+        <div class="col-sm-6 col-lg-3 product-item" data-category="hoodie">
+          <div class="card h-100 border-0 shadow-sm product-card">
+            <div class="product-img-wrap position-relative overflow-hidden bg-light">
+              <img
+                src="images/atelier/apl05-hoodie-charcoal.jpg"
+                class="card-img-top product-img"
+                alt="Apollo Heavyweight Hoodie Charcoal"
+              />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <small class="text-muted text-uppercase">Hoodie</small>
+              <h3 class="h6 card-title fw-semibold mt-1">Apollo Heavyweight Hoodie — Charcoal</h3>
+              <p class="fw-bold text-dark mb-3">Rp 599.000</p>
+              <div class="mt-auto d-flex gap-2">
+                <select class="form-select form-select-sm size-select" aria-label="Pilih ukuran">
+                  <option value="M">M</option>
+                  <option value="L" selected>L</option>
+                  <option value="XL">XL</option>
+                </select>
+                <button
+                  type="button"
+                  class="btn btn-dark btn-sm flex-grow-1 add-to-cart-btn"
+                  data-name="Apollo Heavyweight Hoodie — Charcoal"
+                  data-price="599000"
+                  data-image="images/atelier/apl05-hoodie-charcoal.jpg"
+                >
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Trousers Black -->
+        <div class="col-sm-6 col-lg-3 product-item" data-category="trousers">
+          <div class="card h-100 border-0 shadow-sm product-card">
+            <div class="product-img-wrap position-relative overflow-hidden bg-light">
+              <img
+                src="images/atelier/apl06-trousers-black.jpg"
+                class="card-img-top product-img"
+                alt="Apollo Pleated Trousers Black"
+              />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <small class="text-muted text-uppercase">Trousers</small>
+              <h3 class="h6 card-title fw-semibold mt-1">Apollo Pleated Trousers — Black</h3>
+              <p class="fw-bold text-dark mb-3">Rp 499.000</p>
+              <div class="mt-auto d-flex gap-2">
+                <select class="form-select form-select-sm size-select" aria-label="Pilih ukuran">
+                  <option value="30">30</option>
+                  <option value="32" selected>32</option>
+                  <option value="34">34</option>
+                </select>
+                <button
+                  type="button"
+                  class="btn btn-dark btn-sm flex-grow-1 add-to-cart-btn"
+                  data-name="Apollo Pleated Trousers — Black"
+                  data-price="499000"
+                  data-image="images/atelier/apl06-trousers-black.jpg"
+                >
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Trousers Charcoal -->
+        <div class="col-sm-6 col-lg-3 product-item" data-category="trousers">
+          <div class="card h-100 border-0 shadow-sm product-card">
+            <div class="product-img-wrap position-relative overflow-hidden bg-light">
+              <img
+                src="images/atelier/apl06-trousers-charcoal.jpg"
+                class="card-img-top product-img"
+                alt="Apollo Pleated Trousers Charcoal"
+              />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <small class="text-muted text-uppercase">Trousers</small>
+              <h3 class="h6 card-title fw-semibold mt-1">Apollo Pleated Trousers — Charcoal</h3>
+              <p class="fw-bold text-dark mb-3">Rp 499.000</p>
+              <div class="mt-auto d-flex gap-2">
+                <select class="form-select form-select-sm size-select" aria-label="Pilih ukuran">
+                  <option value="30">30</option>
+                  <option value="32" selected>32</option>
+                  <option value="34">34</option>
+                </select>
+                <button
+                  type="button"
+                  class="btn btn-dark btn-sm flex-grow-1 add-to-cart-btn"
+                  data-name="Apollo Pleated Trousers — Charcoal"
+                  data-price="499000"
+                  data-image="images/atelier/apl06-trousers-charcoal.jpg"
+                >
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lookbook Section -->
+  <section id="lookbook" class="py-5 bg-cream">
+    <div class="container py-lg-4">
+      <div class="text-center mb-4">
+        <span class="text-uppercase text-gold small fw-semibold tracking-wide">Editorial Lookbook</span>
+        <h2 class="font-display fw-semibold mt-1">Siluet Oversized yang Nyaman</h2>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <div class="lookbook-card overflow-hidden">
+            <img src="images/model cowo baju putih.jpg" class="img-fluid w-100 lookbook-img" alt="Model pria mengenakan Apollo Tee Putih" />
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="lookbook-card overflow-hidden">
+            <img src="images/model cewe baju hitam.jpg" class="img-fluid w-100 lookbook-img" alt="Model wanita mengenakan Apollo Tee Hitam" />
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="lookbook-card overflow-hidden">
+            <img src="images/model cewe baju putih.jpg" class="img-fluid w-100 lookbook-img" alt="Model wanita mengenakan Apollo Tee Putih" />
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="lookbook-card overflow-hidden">
+            <img src="images/model cowo baju hitam.jpg" class="img-fluid w-100 lookbook-img" alt="Model pria mengenakan Apollo Tee Hitam" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detail Kualitas -->
+  <section id="kualitas" class="py-5">
+    <div class="container py-lg-4">
+      <div class="text-center mb-4">
+        <span class="text-uppercase text-gold small fw-semibold tracking-wide">Craftsmanship</span>
+        <h2 class="font-display fw-semibold mt-1">Detail &amp; Material Premium</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <img src="images/depan samping belakang baju putih.jpg" class="card-img-top detail-img" alt="Potongan oversized tampak depan samping belakang" />
+            <div class="card-body">
+              <h3 class="h6 fw-semibold">100% Heavyweight Cotton</h3>
+              <p class="small text-muted mb-0">Bahan katun tebal yang tetap adem, jatuh rapi, dan nyaman dipakai sepanjang hari.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <img src="images/atelier/detail-inner-label.jpg" class="card-img-top detail-img" alt="Label kerah dalam Apollo" />
+            <div class="card-body">
+              <h3 class="h6 fw-semibold">Ribbed Collar &amp; Inner Label</h3>
+              <p class="small text-muted mb-0">Kerah kokoh yang tidak mudah melar lengkap dengan label tenun khas Apollo.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <img src="images/atelier/detail-woven-tag.jpg" class="card-img-top detail-img" alt="Woven tag bintang emas di lengan" />
+            <div class="card-body">
+              <h3 class="h6 fw-semibold">Signature Woven Tag</h3>
+              <p class="small text-muted mb-0">Detail bordir bintang emas pada jahitan lengan sebagai penanda autentik koleksi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Brand -->
+  <section id="tentang" class="py-5 bg-dark text-light">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <img src="images/logo brand.jpg" class="img-fluid border border-secondary" alt="Apollo Clothing Co. Brand Identity" />
+        </div>
+        <div class="col-lg-6">
+          <span class="text-uppercase text-gold small fw-semibold tracking-wide">Tentang Kami</span>
+          <h2 class="font-display fw-semibold mt-1 mb-3">More Than Just Clothes.</h2>
+          <p class="text-light-muted">
+            APOLLO Clothing Co. memadukan estetika seni klasik dengan siluet streetwear modern. Setiap potongan dirancang untuk memberikan kenyamanan maksimal dengan detail grafis dan jahitan berkarakter.
+          </p>
+          <ul class="list-unstyled text-light-muted small mb-4">
+            <li class="mb-2"><i class="bi bi-check2 text-gold me-2"></i>Pengiriman ke seluruh Indonesia</li>
+            <li class="mb-2"><i class="bi bi-check2 text-gold me-2"></i>Garansi tukar ukuran 7 hari</li>
+            <li><i class="bi bi-check2 text-gold me-2"></i>Sablon detail presisi &amp; tahan lama</li>
+          </ul>
+          <a href="#koleksi" class="btn btn-outline-light btn-sm px-4 py-2">Kembali ke Katalog</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-light-muted py-4 border-top border-secondary-subtle">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+      <span class="font-display text-light">APOLLO <span class="text-gold">&#10038;</span> CLOTHING CO.</span>
+      <span>&copy; 2026 Apollo Clothing Co. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Offcanvas Keranjang Belanja -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title font-display fw-semibold" id="cartOffcanvasLabel">Keranjang Belanja</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cart-items" class="flex-grow-1 overflow-auto">
+        <p class="text-muted text-center my-5">Keranjang Anda masih kosong.</p>
+      </div>
+
+      <div class="border-top pt-3 mt-3">
+        <div class="d-flex justify-content-between fw-bold mb-3">
+          <span>Total</span>
+          <span id="cart-total">Rp 0</span>
+        </div>
+        <button id="checkout-btn" type="button" class="btn btn-dark w-100 py-2" disabled>
+          Checkout Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Sederhana -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="cartToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toast-message">Produk ditambahkan ke keranjang.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Simple Custom JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
